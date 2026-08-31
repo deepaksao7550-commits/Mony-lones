@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mony Loans - Instant Loan Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            purple: '#6366f1',
+                            pink: '#ec4899',
+                            blue: '#3b82f6',
+                            amber: '#f59e0b',
+                            emerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #ec4899, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -10px rgba(99, 102, 241, 0.25);
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(99, 102, 241, 0.7); }
+        }
+        .animate-glow { animation: pulse-glow 3s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- 🌐 HEADER / NAVBAR -->
+    <nav class="sticky top-0 z-50 glass-card shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('home')">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-purple via-brand-pink to-brand-blue flex items-center justify-center text-white font-extrabold text-2xl shadow-md">
+                        M
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-slate-900">Mony<span class="gradient-text">Loans</span></span>
+                        <span class="block text-[10px] font-semibold text-emerald-600 tracking-widest uppercase">Instant Loan Portal</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links & Language Option -->
+                <div class="flex items-center space-x-4 md:space-x-8 font-semibold text-slate-600">
+                    <div class="hidden md:flex space-x-6">
+                        <button onclick="showSection('home')" data-key="navHome" class="hover:text-brand-purple transition-colors">Home</button>
+                        <button onclick="openModal('about')" data-key="navAbout" class="hover:text-brand-purple transition-colors">About Us</button>
+                        <button onclick="openModal('contact')" data-key="navContact" class="hover:text-brand-purple transition-colors">Contact Us</button>
+                    </div>
+
+                    <!-- Language Switcher -->
+                    <div class="flex items-center bg-slate-100 rounded-full px-3 py-1.5 border border-slate-300">
+                        <i class="fa-solid fa-globe text-slate-500 mr-2 text-sm"></i>
+                        <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-transparent text-xs font-bold text-slate-700 focus:outline-none cursor-pointer">
+                            <option value="hi">हिंदी (Hindi)</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <button onclick="openModal('status')" data-key="navStatus" class="hidden sm:block px-5 py-2.5 rounded-full border border-brand-purple text-brand-purple hover:bg-brand-purple hover:text-white transition-all text-sm">Status Check</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🏠 HOME PAGE SECTION -->
+    <main id="home-section" class="flex-grow">
+        <div class="relative overflow-hidden gradient-bg text-white py-20 px-4 sm:px-6 lg:px-8 text-center">
+            <div class="relative max-w-4xl mx-auto space-y-6">
+                <span data-key="heroBadge" class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-brand-pink border border-white/20 text-sm font-semibold backdrop-blur-md">
+                    ⚡ Fast Service Loan Processing
+                </span>
+                <h1 id="heroTitle" class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+                    अपनी वित्तीय ज़रूरतों के लिए चुनें <br><span class="gradient-text">Mony Loans</span>
+                </h1>
+                <p data-key="heroSub" class="text-lg text-slate-300 max-w-2xl mx-auto">
+                    आसान 4-स्टेप डिजिटल आवेदन प्रक्रिया। ब्याज दर केवल ₹2.5/माह (2.5% Per Month)।
+                </p>
+            </div>
+        </div>
+
+        <!-- 3 LOAN OPTION CARDS -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-10 pb-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Personal Loan -->
+                <div class="glass-card rounded-3xl p-8 shadow-xl card-hover flex flex-col justify-between border-t-4 border-indigo-500">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center text-3xl mb-6">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3 data-key="plTitle" class="text-2xl font-bold text-slate-900 mb-2">Personal Loan</h3>
+                        <p data-key="plDesc" class="text-slate-500 text-sm mb-4">व्यक्तिगत आवश्यकताओं और आकस्मिक खर्चों के लिए।</p>
+                        <div class="bg-indigo-50/60 rounded-xl p-4 mb-6">
+                            <span data-key="lblAmount" class="text-xs text-indigo-500 font-bold uppercase block">Loan Amount</span>
+                            <span class="text-2xl font-extrabold text-slate-800">₹10,000 - ₹2,00,000</span>
+                        </div>
+                    </div>
+                    <button onclick="startLoanProcess('Personal Loan', 10000, 200000)" data-key="btnApply" class="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-700 text-white font-bold shadow-lg hover:shadow-indigo-500/50 transition-all">Apply Now →</button>
+                </div>
+
+                <!-- Business Loan -->
+                <div class="glass-card rounded-3xl p-8 shadow-xl card-hover flex flex-col justify-between border-t-4 border-pink-500">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-pink-500/10 text-pink-600 flex items-center justify-center text-3xl mb-6">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 data-key="blTitle" class="text-2xl font-bold text-slate-900 mb-2">Business Loan</h3>
+                        <p data-key="blDesc" class="text-slate-500 text-sm mb-4">व्यापार के विस्तार और नई पूंजी की आवश्यकता हेतु।</p>
+                        <div class="bg-pink-50/60 rounded-xl p-4 mb-6">
+                            <span data-key="lblAmount" class="text-xs text-pink-500 font-bold uppercase block">Loan Amount</span>
+                            <span class="text-2xl font-extrabold text-slate-800">₹25,000 - ₹5,00,000</span>
+                        </div>
+                    </div>
+                    <button onclick="startLoanProcess('Business Loan', 25000, 500000)" data-key="btnApply" class="w-full py-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold shadow-lg hover:shadow-pink-500/50 transition-all">Apply Now →</button>
+                </div>
+
+                <!-- Gold Loan -->
+                <div class="glass-card rounded-3xl p-8 shadow-xl card-hover flex flex-col justify-between border-t-4 border-amber-500">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-3xl mb-6">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <h3 data-key="glTitle" class="text-2xl font-bold text-slate-900 mb-2">Gold Loan</h3>
+                        <p data-key="glDesc" class="text-slate-500 text-sm mb-4">गोल्ड वैल्यू के आधार पर न्यूनतम कागज़ी कार्रवाई के साथ।</p>
+                        <div class="bg-amber-50/60 rounded-xl p-4 mb-6">
+                            <span data-key="lblValuation" class="text-xs text-amber-600 font-bold uppercase block">Loan Amount & Eligibility</span>
+                            <span data-key="glVal" class="text-xl font-extrabold text-slate-800">Configurable Valuation</span>
+                        </div>
+                    </div>
+                    <button onclick="startLoanProcess('Gold Loan', 50000, 1000000)" data-key="btnApply" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-700 text-white font-bold shadow-lg hover:shadow-amber-500/50 transition-all">Apply Now →</button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 📝 4-STEP APPLICATION SYSTEM -->
+    <section id="application-section" class="hidden flex-grow py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto glass-card rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+            
+            <div class="bg-slate-900 p-6 sm:p-8 text-white">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 data-key="formTitle" class="text-xl font-bold">Loan Application Form</h2>
+                    <span id="step-indicator-text" class="text-xs font-bold px-3 py-1 bg-brand-purple rounded-full">Step 1 of 4</span>
+                </div>
+                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-brand-purple via-brand-pink to-brand-blue h-full w-1/4 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <form id="loanForm" class="p-6 sm:p-10 space-y-6" onsubmit="event.preventDefault();">
+                
+                <!-- Step 1: Personal Details -->
+                <div id="step-1" class="space-y-4">
+                    <h3 data-key="step1Title" class="text-lg font-bold text-slate-800 border-b pb-2">Step 1: Personal Details</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label data-key="lblName" class="block text-xs font-bold text-slate-600 mb-1">Full Name *</label>
+                            <input type="text" id="fullName" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="आपका पूरा नाम">
+                        </div>
+                        <div>
+                            <label data-key="lblMobile" class="block text-xs font-bold text-slate-600 mb-1">Mobile Number * (10 Digits)</label>
+                            <input type="tel" id="mobileNumber" maxlength="10" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="10 अंकों का मोबाइल नंबर">
+                        </div>
+                        <div>
+                            <label data-key="lblEmail" class="block text-xs font-bold text-slate-600 mb-1">Email Address *</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="example@mail.com">
+                        </div>
+                        <div>
+                            <label data-key="lblDob" class="block text-xs font-bold text-slate-600 mb-1">Date of Birth *</label>
+                            <input type="date" id="dob" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label data-key="lblAddress" class="block text-xs font-bold text-slate-600 mb-1">Full Address *</label>
+                        <input type="text" id="address" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="पूरा पता दर्ज करें">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label data-key="lblCity" class="block text-xs font-bold text-slate-600 mb-1">City *</label>
+                            <input type="text" id="city" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="शहर">
+                        </div>
+                        <div>
+                            <label data-key="lblState" class="block text-xs font-bold text-slate-600 mb-1">State *</label>
+                            <input type="text" id="state" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="राज्य">
+                        </div>
+                        <div>
+                            <label data-key="lblPin" class="block text-xs font-bold text-slate-600 mb-1">PIN Code * (6 Digits)</label>
+                            <input type="text" id="pincode" maxlength="6" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="6 अंकों का पिनकोड">
+                        </div>
+                    </div>
+                    <div class="pt-4 flex justify-end">
+                        <button type="button" onclick="validateAndNext(1)" data-key="btnNext" class="px-8 py-3 bg-brand-purple text-white font-bold rounded-xl hover:bg-indigo-700 transition-all">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Loan Details -->
+                <div id="step-2" class="hidden space-y-4">
+                    <h3 data-key="step2Title" class="text-lg font-bold text-slate-800 border-b pb-2">Step 2: Loan Details</h3>
+                    <div>
+                        <label data-key="lblSelectedLoan" class="block text-xs font-bold text-slate-600 mb-1">Selected Loan Type</label>
+                        <input type="text" id="selectedLoanType" readonly class="w-full px-4 py-3 rounded-xl bg-slate-100 border border-slate-300 font-bold text-brand-purple">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label data-key="lblReqAmount" class="block text-xs font-bold text-slate-600 mb-1">Required Loan Amount (₹) *</label>
+                            <input type="number" id="loanAmount" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="राशि दर्ज करें">
+                        </div>
+                        <div>
+                            <label data-key="lblMonths" class="block text-xs font-bold text-slate-600 mb-1">Select Loan Duration (Months) *</label>
+                            <select id="loanMonths" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none font-bold text-slate-700">
+                                <option value="12">12 Months (1 Year)</option>
+                                <option value="18">18 Months (1.5 Years)</option>
+                                <option value="24">24 Months (2 Years)</option>
+                                <option value="36" selected>36 Months (3 Years)</option>
+                                <option value="48">48 Months (4 Years)</option>
+                                <option value="60">60 Months (5 Years)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label data-key="lblIncome" class="block text-xs font-bold text-slate-600 mb-1">Monthly Income (₹) *</label>
+                            <input type="number" id="monthlyIncome" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="मासिक आय">
+                        </div>
+                        <div>
+                            <label data-key="lblEmpType" class="block text-xs font-bold text-slate-600 mb-1">Employment / Business Type *</label>
+                            <select id="employmentType" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none">
+                                <option value="">चुनें...</option>
+                                <option value="Salaried">Salaried</option>
+                                <option value="Self-Employed / Business">Self-Employed / Business</option>
+                                <option value="Professional">Professional</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label data-key="lblPurpose" class="block text-xs font-bold text-slate-600 mb-1">Loan Purpose *</label>
+                        <input type="text" id="loanPurpose" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="ऋण लेने का उद्देश्य">
+                    </div>
+                    <div class="pt-4 flex justify-between">
+                        <button type="button" onclick="goToStep(1)" data-key="btnPrev" class="px-6 py-3 bg-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-300 transition-all">← Previous</button>
+                        <button type="button" onclick="validateAndNext(2)" data-key="btnNext" class="px-8 py-3 bg-brand-purple text-white font-bold rounded-xl hover:bg-indigo-700 transition-all">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Additional Details -->
+                <div id="step-3" class="hidden space-y-4">
+                    <h3 data-key="step3Title" class="text-lg font-bold text-slate-800 border-b pb-2">Step 3: Additional Details</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label data-key="lblPan" class="block text-xs font-bold text-slate-600 mb-1">PAN Card Number *</label>
+                            <input type="text" id="panNumber" maxlength="10" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none uppercase" placeholder="ABCDE1234F">
+                        </div>
+                        <div>
+                            <label data-key="lblOcc" class="block text-xs font-bold text-slate-600 mb-1">Occupation *</label>
+                            <input type="text" id="occupation" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="व्यवसाय / व्यवसाय प्रकार">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label data-key="lblBank" class="block text-xs font-bold text-slate-600 mb-1">Bank Name *</label>
+                            <input type="text" id="bankName" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="बैंक का नाम">
+                        </div>
+                        <div>
+                            <label data-key="lblHolder" class="block text-xs font-bold text-slate-600 mb-1">Account Holder Name *</label>
+                            <input type="text" id="accountHolder" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-purple focus:outline-none" placeholder="खाताधारक का नाम">
+                        </div>
+                    </div>
+                    <div class="pt-4 flex justify-between">
+                        <button type="button" onclick="goToStep(2)" data-key="btnPrev" class="px-6 py-3 bg-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-300 transition-all">← Previous</button>
+                        <button type="button" onclick="validateAndNext(3)" data-key="btnNext" class="px-8 py-3 bg-brand-purple text-white font-bold rounded-xl hover:bg-indigo-700 transition-all">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Application Review & Interest Calculation -->
+                <div id="step-4" class="hidden space-y-6">
+                    <h3 data-key="step4Title" class="text-lg font-bold text-slate-800 border-b pb-2">Step 4: Application & Interest Summary</h3>
+                    
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-sm space-y-3">
+                        <div class="flex justify-between border-b pb-2"><span data-key="revName" class="text-slate-500">Applicant Name:</span><span id="rev-name" class="font-bold"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span data-key="revPhone" class="text-slate-500">Mobile Number:</span><span id="rev-phone" class="font-bold"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span data-key="revLoan" class="text-slate-500">Selected Loan:</span><span id="rev-loan" class="font-bold text-brand-purple"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span data-key="revAmount" class="text-slate-500">Loan Amount:</span><span id="rev-amount" class="font-bold text-slate-900"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span data-key="revDuration" class="text-slate-500">Loan Duration:</span><span id="rev-months" class="font-bold text-indigo-600"></span></div>
+                        <div class="flex justify-between border-b pb-2"><span data-key="revRate" class="text-slate-500">Interest Rate:</span><span class="font-bold text-amber-600">₹2.5 / Month (2.5% PM)</span></div>
+                        <div class="flex justify-between border-b pb-2"><span data-key="revTotalInterest" class="text-slate-500">Total Due Interest:</span><span id="rev-interest" class="font-bold text-red-600"></span></div>
+                        
+                        <!-- 📊 Monthly EMI Display -->
+                        <div class="flex justify-between border-b pb-2 bg-indigo-50 p-2 rounded-lg"><span data-key="revEmi" class="text-indigo-900 font-bold">Monthly EMI Amount:</span><span id="rev-emi" class="font-extrabold text-indigo-600 text-base"></span></div>
+
+                        <div class="flex justify-between pt-1"><span data-key="revTotalPayable" class="text-slate-800 font-bold">Total Payable Amount:</span><span id="rev-total-due" class="font-extrabold text-emerald-600 text-base"></span></div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex justify-between items-center">
+                        <div>
+                            <span data-key="chargeTitle" class="block font-bold text-amber-900 text-sm">LOAN Fast Service Charge</span>
+                            <span data-key="chargeDesc" class="text-xs text-amber-700">Non-refundable file verification processing fee</span>
+                        </div>
+                        <span class="text-2xl font-extrabold text-amber-900">₹125</span>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" id="termsCheck" class="mt-1 w-4 h-4 text-brand-purple border-slate-300 focus:ring-brand-purple">
+                        <label for="termsCheck" data-key="termsAgree" class="text-xs text-slate-600">
+                            I agree to the Terms & Conditions and understand that the ₹125 Fast Service Charge is for application processing and does not guarantee loan approval.
+                        </label>
+                    </div>
+
+                    <div class="pt-4 flex justify-between">
+                        <button type="button" onclick="goToStep(3)" data-key="btnPrev" class="px-6 py-3 bg-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-300 transition-all">← Previous</button>
+                        <button type="button" onclick="submitApplication()" data-key="btnSubmit" class="px-8 py-3 bg-red-600 text-white font-bold rounded-xl shadow-lg hover:bg-red-700 transition-all">🔴 Submit Application</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- 💳 PAYMENT SECTION (WITH RAZORPAY LINK) -->
+    <section id="payment-section" class="hidden flex-grow py-16 px-4">
+        <div class="max-w-md mx-auto glass-card rounded-3xl p-8 shadow-2xl border border-slate-200 text-center space-y-6">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-file-circle-check"></i>
+            </div>
+            
+            <div class="space-y-1">
+                <h2 data-key="payHead" class="text-2xl font-extrabold text-slate-900">Application Submitted!</h2>
+                <p data-key="paySub" class="text-slate-500 text-xs">Your loan application summary is ready below.</p>
+            </div>
+
+            <!-- Complete Loan Details Breakdown -->
+            <div class="bg-slate-50 p-4 rounded-2xl border text-left text-xs space-y-2">
+                <div class="flex justify-between"><span class="text-slate-500">Loan Amount:</span><span id="pay-amount" class="font-bold"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Tenure:</span><span id="pay-months" class="font-bold"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Interest (2.5%/mo):</span><span id="pay-interest" class="font-bold text-red-600"></span></div>
+                <div class="flex justify-between font-bold text-indigo-600"><span>Monthly EMI:</span><span id="pay-emi"></span></div>
+                <div class="flex justify-between border-t pt-2 font-bold text-slate-800"><span>Total Due Amount:</span><span id="pay-total" class="text-emerald-600"></span></div>
+            </div>
+
+            <div class="bg-amber-50 p-4 rounded-2xl flex justify-between items-center border border-amber-200">
+                <span data-key="chargeTitle" class="text-amber-900 font-bold text-sm">Fast Service Charge</span>
+                <span class="text-2xl font-extrabold text-amber-900">₹125</span>
+            </div>
+
+            <!-- Razorpay Payment Link -->
+            <a href="https://rzp.io/rzp/PcRfEaM" target="_blank" id="payBtn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-indigo-600 to-purple-600 text-white font-black text-sm uppercase tracking-wider shadow-xl animate-glow transition-all flex items-center justify-center space-x-2 block">
+                <i class="fa-solid fa-bolt"></i>
+                <span data-key="btnFastCharge">FAST SERVICE PLATFORM CHARGE ₹125</span>
+            </a>
+            
+            <p data-key="razorNotice" class="text-[11px] text-slate-400">Clicking above will open Razorpay secure gateway.</p>
+        </div>
+    </section>
+
+    <!-- 🔒 FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-2">
+                    <span class="text-2xl font-black text-white">Mony<span class="gradient-text">Loans</span></span>
+                    <p class="text-slate-400">Digital loan facilitation platform.</p>
+                </div>
+                <div>
+                    <h4 data-key="quickLinks" class="text-white font-bold mb-2">Quick Links</h4>
+                    <ul class="space-y-1">
+                        <li><a href="#" onclick="showSection('home')" data-key="navHome" class="hover:text-white">Home</a></li>
+                        <li><a href="#" onclick="openModal('about')" data-key="navAbout" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" onclick="openModal('contact')" data-key="navContact" class="hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-key="legalPolicies" class="text-white font-bold mb-2">Legal Policies</h4>
+                    <ul class="space-y-1">
+                        <li><a href="#" onclick="openModal('privacy')" data-key="privacy" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" onclick="openModal('terms')" data-key="terms" class="hover:text-white">Terms & Conditions</a></li>
+                        <li><a href="#" onclick="openModal('refund')" data-key="refund" class="hover:text-white">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-key="support" class="text-white font-bold mb-2">Support</h4>
+                    <p>Email: support@monyloans.in</p>
+                    <p>Hours: Mon-Sat 9AM-6PM</p>
+                </div>
+            </div>
+
+            <hr class="border-slate-800">
+
+            <div class="text-[11px] text-slate-500 space-y-2 leading-relaxed">
+                <p><strong>Disclaimer:</strong> Mony Loans is a loan aggregator platform and not an RBI-registered lender/NBFC. The ₹125 charge is a non-refundable Fast Service Fee for file processing and partner lender queueing. Payment does not guarantee final loan approval.</p>
+            </div>
+
+            <div class="text-center text-slate-600 pt-2">
+                © 2026 Mony Loans. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[80vh] overflow-y-auto p-6 space-y-4 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-200">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC WITH STRICT VALIDATIONS & EMI CALCULATOR -->
+    <script>
+        let selectedLoan = { type: '', min: 0, max: 0 };
+
+        const translations = {
+            hi: {
+                navHome: "Home", navAbout: "About Us", navContact: "Contact Us", navStatus: "Status Check",
+                heroBadge: "⚡ फ़ास्ट सर्विस लोन प्रोसेसिंग",
+                heroTitle: "अपनी वित्तीय ज़रूरतों के लिए चुनें <br><span class='gradient-text'>Mony Loans</span>",
+                heroSub: "आसान 4-स्टेप डिजिटल आवेदन प्रक्रिया। ब्याज दर केवल ₹2.5/माह (2.5% Per Month)।",
+                plTitle: "Personal Loan", plDesc: "व्यक्तिगत आवश्यकताओं और आकस्मिक खर्चों के लिए।",
+                blTitle: "Business Loan", blDesc: "व्यापार के विस्तार और नई पूंजी की आवश्यकता हेतु।",
+                glTitle: "Gold Loan", glDesc: "गोल्ड वैल्यू के आधार पर न्यूनतम कागज़ी कार्रवाई के साथ।",
+                lblAmount: "Loan Amount", lblValuation: "Loan Amount & Eligibility", glVal: "Configurable Valuation", btnApply: "Apply Now →",
+                formTitle: "Loan Application Form", step1Title: "Step 1: Personal Details",
+                lblName: "Full Name *", lblMobile: "Mobile Number * (10 Digits)", lblEmail: "Email Address *", lblDob: "Date of Birth *", lblAddress: "Full Address *",
+                lblCity: "City *", lblState: "State *", lblPin: "PIN Code * (6 Digits)", btnNext: "Next →", btnPrev: "← Previous",
+                step2Title: "Step 2: Loan Details", lblSelectedLoan: "Selected Loan Type", lblReqAmount: "Required Loan Amount (₹) *", lblMonths: "Select Loan Duration (Months) *",
+                lblIncome: "Monthly Income (₹) *", lblEmpType: "Employment / Business Type *", lblPurpose: "Loan Purpose *",
+                step3Title: "Step 3: Additional Details", lblPan: "PAN Card Number *", lblOcc: "Occupation *", lblBank: "Bank Name *", lblHolder: "Account Holder Name *",
+                step4Title: "Step 4: Application & Interest Summary", revName: "Applicant Name:", revPhone: "Mobile Number:", revLoan: "Selected Loan:", revAmount: "Loan Amount:",
+                revDuration: "Loan Duration:", revRate: "Interest Rate:", revTotalInterest: "Total Due Interest:", revEmi: "Monthly EMI Amount:", revTotalPayable: "Total Payable Amount:",
+                chargeTitle: "LOAN Fast Service Charge", chargeDesc: "Non-refundable verification processing fee",
+                termsAgree: "मैं नियम एवं शर्तों को स्वीकार करता हूँ और समझता हूँ कि ₹125 Fast Service Charge केवल फाइल प्रोसेसिंग के लिए है और यह लोन अप्रूवल की गारंटी नहीं देता।",
+                btnSubmit: "🔴 Submit Application", payHead: "Application Submitted!", paySub: "आपकी लोन अर्जी का विवरण नीचे दिया गया है।",
+                btnFastCharge: "FAST SERVICE PLATFORM CHARGE ₹125",
+                razorNotice: "ऊपर क्लिक करने पर आप Razorpay के सुरक्षित पेमेंट गेटवे पर रिडायरेक्ट होंगे।", quickLinks: "Quick Links", legalPolicies: "Legal Policies", privacy: "Privacy Policy", terms: "Terms & Conditions", refund: "Refund Policy", support: "Support"
+            },
+            en: {
+                navHome: "Home", navAbout: "About Us", navContact: "Contact Us", navStatus: "Status Check",
+                heroBadge: "⚡ Fast Service Loan Processing",
+                heroTitle: "Choose the Right Loan for Your Needs <br><span class='gradient-text'>Mony Loans</span>",
+                heroSub: "Easy 4-step digital application process. Interest rate ₹2.5/month (2.5% Per Month).",
+                plTitle: "Personal Loan", plDesc: "For personal needs, travel, and emergency expenses.",
+                blTitle: "Business Loan", blDesc: "For business expansion and working capital needs.",
+                glTitle: "Gold Loan", glDesc: "Quick loan against gold ornaments at attractive rates.",
+                lblAmount: "Loan Amount", lblValuation: "Loan Amount & Eligibility", glVal: "Configurable Valuation", btnApply: "Apply Now →",
+                formTitle: "Loan Application Form", step1Title: "Step 1: Personal Details",
+                lblName: "Full Name *", lblMobile: "Mobile Number * (10 Digits)", lblEmail: "Email Address *", lblDob: "Date of Birth *", lblAddress: "Full Address *",
+                lblCity: "City *", lblState: "State *", lblPin: "PIN Code * (6 Digits)", btnNext: "Next →", btnPrev: "← Previous",
+                step2Title: "Step 2: Loan Details", lblSelectedLoan: "Selected Loan Type", lblReqAmount: "Required Loan Amount (₹) *", lblMonths: "Select Loan Duration (Months) *",
+                lblIncome: "Monthly Income (₹) *", lblEmpType: "Employment / Business Type *", lblPurpose: "Loan Purpose *",
+                step3Title: "Step 3: Additional Details", lblPan: "PAN Card Number *", lblOcc: "Occupation *", lblBank: "Bank Name *", lblHolder: "Account Holder Name *",
+                step4Title: "Step 4: Application & Interest Summary", revName: "Applicant Name:", revPhone: "Mobile Number:", revLoan: "Selected Loan:", revAmount: "Loan Amount:",
+                revDuration: "Loan Duration:", revRate: "Interest Rate:", revTotalInterest: "Total Due Interest:", revEmi: "Monthly EMI Amount:", revTotalPayable: "Total Payable Amount:",
+                chargeTitle: "LOAN Fast Service Charge", chargeDesc: "Non-refundable verification processing fee",
+                termsAgree: "I agree to the Terms & Conditions and understand that the ₹125 Fast Service Charge is for application processing and does not guarantee loan approval.",
+                btnSubmit: "🔴 Submit Application", payHead: "Application Submitted!", paySub: "Your loan application summary is ready below.",
+                btnFastCharge: "FAST SERVICE PLATFORM CHARGE ₹125",
+                razorNotice: "Clicking above will open Razorpay secure gateway.", quickLinks: "Quick Links", legalPolicies: "Legal Policies", privacy: "Privacy Policy", terms: "Terms & Conditions", refund: "Refund Policy", support: "Support"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const keys = translations[lang];
+            for (let key in keys) {
+                const elements = document.querySelectorAll(`[data-key="${key}"]`);
+                elements.forEach(el => {
+                    el.innerHTML = keys[key];
+                });
+            }
+            if (lang === 'en') {
+                document.getElementById('heroTitle').innerHTML = "Choose the Right Loan for Your Needs <br><span class='gradient-text'>Mony Loans</span>";
+            } else {
+                document.getElementById('heroTitle').innerHTML = "अपनी वित्तीय ज़रूरतों के लिए चुनें <br><span class='gradient-text'>Mony Loans</span>";
+            }
+        }
+
+        function showSection(sectionId) {
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('application-section').classList.add('hidden');
+            document.getElementById('payment-section').classList.add('hidden');
+
+            document.getElementById(sectionId + '-section').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function startLoanProcess(type, min, max) {
+            selectedLoan = { type, min, max };
+            document.getElementById('selectedLoanType').value = type;
+            document.getElementById('loanAmount').placeholder = `न्यूनतम ₹${min.toLocaleString('en-IN')} - अधिकतम ₹${max.toLocaleString('en-IN')}`;
+            showSection('application');
+            goToStep(1);
+        }
+
+        // STEP VALIDATION FUNCTION
+        function validateAndNext(currentStep) {
+            if (currentStep === 1) {
+                const name = document.getElementById('fullName').value.trim();
+                const mobile = document.getElementById('mobileNumber').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const dob = document.getElementById('dob').value;
+                const address = document.getElementById('address').value.trim();
+                const city = document.getElementById('city').value.trim();
+                const state = document.getElementById('state').value.trim();
+                const pincode = document.getElementById('pincode').value.trim();
+
+                if (!name) { alert('कृपया अपना पूरा नाम दर्ज करें।'); return; }
+                if (!/^[6-9]\d{9}$/.test(mobile)) { alert('कृपया 10 अंकों का वैध मोबाइल नंबर दर्ज करें।'); return; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('कृपया एक वैध ई-मेल आईडी दर्ज करें।'); return; }
+                if (!dob) { alert('कृपया अपनी जन्म तिथि दर्ज करें।'); return; }
+                if (!address) { alert('कृपया अपना पूरा पता दर्ज करें।'); return; }
+                if (!city || !state) { alert('कृपया अपना शहर और राज्य दर्ज करें।'); return; }
+                if (!/^\d{6}$/.test(pincode)) { alert('कृपया 6 अंकों का सही पिनकोड दर्ज करें।'); return; }
+
+                goToStep(2);
+            } 
+            else if (currentStep === 2) {
+                const amount = parseFloat(document.getElementById('loanAmount').value);
+                const income = parseFloat(document.getElementById('monthlyIncome').value);
+                const empType = document.getElementById('employmentType').value;
+                const purpose = document.getElementById('loanPurpose').value.trim();
+
+                if (isNaN(amount) || amount <= 0) { alert('कृपया सही लोन राशि दर्ज करें।'); return; }
+                if (selectedLoan.min && (amount < selectedLoan.min || amount > selectedLoan.max)) {
+                    alert(`इस लोन प्रकार के लिए राशि ₹${selectedLoan.min.toLocaleString('en-IN')} से ₹${selectedLoan.max.toLocaleString('en-IN')} के बीच होनी चाहिए।`);
+                    return;
+                }
+                if (isNaN(income) || income <= 0) { alert('कृपया अपनी सही मासिक आय दर्ज करें।'); return; }
+                if (!empType) { alert('कृपया रोजगार या व्यवसाय का प्रकार चुनें।'); return; }
+                if (!purpose) { alert('कृपया लोन लेने का उद्देश्य दर्ज करें।'); return; }
+
+                goToStep(3);
+            } 
+            else if (currentStep === 3) {
+                const pan = document.getElementById('panNumber').value.trim().toUpperCase();
+                const occupation = document.getElementById('occupation').value.trim();
+                const bank = document.getElementById('bankName').value.trim();
+                const holder = document.getElementById('accountHolder').value.trim();
+
+                if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan)) { alert('कृपया सही PAN कार्ड नंबर दर्ज करें (उदा. ABCDE1234F)।'); return; }
+                if (!occupation) { alert('कृपया अपना व्यवसाय दर्ज करें।'); return; }
+                if (!bank) { alert('कृपया बैंक का नाम दर्ज करें।'); return; }
+                if (!holder) { alert('कृपया खाताधारक का नाम दर्ज करें।'); return; }
+
+                goToStep(4);
+            }
+        }
+
+        function goToStep(step) {
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`step-${i}`).classList.add('hidden');
+            }
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            document.getElementById('progress-bar').style.width = (step * 25) + '%';
+            document.getElementById('step-indicator-text').innerText = `Step ${step} of 4`;
+
+            // Step 4: Summary & Monthly EMI Calculation
+            if(step === 4) {
+                const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+                const months = parseInt(document.getElementById('loanMonths').value) || 12;
+                
+                // 2.5% monthly interest calculation
+                const monthlyRate = 0.025; 
+                const totalInterest = amount * monthlyRate * months;
+                const totalPayable = amount + totalInterest;
+                const monthlyEMI = Math.round(totalPayable / months); // Monthly EMI
+
+                document.getElementById('rev-name').innerText = document.getElementById('fullName').value;
+                document.getElementById('rev-phone').innerText = document.getElementById('mobileNumber').value;
+                document.getElementById('rev-loan').innerText = selectedLoan.type;
+                document.getElementById('rev-amount').innerText = '₹' + amount.toLocaleString('en-IN');
+                document.getElementById('rev-months').innerText = months + ' Months';
+                document.getElementById('rev-interest').innerText = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+                document.getElementById('rev-emi').innerText = '₹' + monthlyEMI.toLocaleString('en-IN') + ' / महीना';
+                document.getElementById('rev-total-due').innerText = '₹' + Math.round(totalPayable).toLocaleString('en-IN');
+
+                // Populate Payment Screen Summary
+                document.getElementById('pay-amount').innerText = '₹' + amount.toLocaleString('en-IN');
+                document.getElementById('pay-months').innerText = months + ' Months';
+                document.getElementById('pay-interest').innerText = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+                document.getElementById('pay-emi').innerText = '₹' + monthlyEMI.toLocaleString('en-IN') + ' / महीना';
+                document.getElementById('pay-total').innerText = '₹' + Math.round(totalPayable).toLocaleString('en-IN');
+            }
+        }
+
+        function submitApplication() {
+            if(!document.getElementById('termsCheck').checked) {
+                alert('कृपया नियम एवं शर्तों (Terms & Conditions) वाले चेकबॉक्स को टिक करें।');
+                return;
+            }
+            showSection('payment');
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+
+            const pageData = {
+                about: `<h2 class="text-xl font-bold mb-2">About Mony Loans</h2><p class="text-xs text-slate-600">Mony Loans is an instant loan facilitation portal connecting users with verified lenders and digital financial assistance.</p>`,
+                contact: `<h2 class="text-xl font-bold mb-2">Contact Us</h2><p class="text-xs text-slate-600">Reach our team for support.</p><div class="mt-3 text-xs space-y-1"><div><strong>Email:</strong> support@monyloans.in</div><div><strong>Working Hours:</strong> Mon-Sat 9AM-6PM</div></div>`,
+                privacy: `<h2 class="text-xl font-bold mb-2">Privacy Policy</h2><p class="text-xs text-slate-600">Your information is handled using secure encryption and shared solely with banking and NBFC partners for qualification checks.</p>`,
+                terms: `<h2 class="text-xl font-bold mb-2">Terms & Conditions</h2><p class="text-xs text-slate-600">1. Fast Service Charge ₹125 is paid for profile setup.<br>2. Approval is strictly subject to lender policies.<br>3. Non-compliance may lead to application rejection.</p>`,
+                refund: `<h2 class="text-xl font-bold mb-2">Refund Policy</h2><p class="text-xs text-slate-600">The ₹125 service charge is non-refundable once the file verification request is initiated on our portal.</p>`,
+                status: `<h2 class="text-xl font-bold mb-2">Check Application Status</h2><div class="mt-3 space-y-3"><input type="text" placeholder="Enter Mobile Number or Ref ID" class="w-full px-4 py-2 border rounded-xl text-xs"><button onclick="alert('Status: Application File Active & Sent for Verification.')" class="w-full py-2 bg-brand-purple text-white font-bold rounded-xl text-xs">Check Status</button></div>`
+            };
+
+            content.innerHTML = pageData[type] || '';
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
